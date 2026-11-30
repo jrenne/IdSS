@@ -13,13 +13,18 @@ non-Gaussian independent components. It also provides Markov-switching
 simulation, filtering, smoothing, estimation and forecasting, and linear
 Gaussian Kalman filtering, RTS smoothing and observation forecasts.
 
-## Installation
+## Installation in RStudio
 
-Install the checked, tagged release:
+**Install once.** Open RStudio and click the **Console** tab (the pane with the `>` prompt). Paste these two lines and press **Enter**:
 
 ```r
 install.packages("remotes")
-remotes::install_github("jrenne/IdSS", ref = "v0.3.2")
+remotes::install_github("jrenne/IdSS@v0.3.2", upgrade = "never")
+```
+
+**At the start of each session.** Run:
+
+```r
 library(IdSS)
 ```
 
@@ -76,9 +81,12 @@ and checks against an installed build.
 Changes to the public API are additionally validated by rendering both companion
 books against the candidate package version.
 
-## Executable help examples
+## Run an example in RStudio
 
-Every public function has a standalone example. After installing IdSS, run
-`Rscript --vanilla inst/validation/check-help-examples.R` from the source
-repository to execute each example in a separate fresh R session. CI runs
-this audit as well as the ordinary R package examples and gradient checks.
+To run a help-page example from the Console:
+
+```r
+example("sim.arma", package = "IdSS")
+```
+
+The package's automated checks also run the public function examples.
